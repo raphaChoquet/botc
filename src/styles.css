@@ -122,6 +122,10 @@ details summary {
   letter-spacing: 0.03em;
 }
 
+/* ---- Cartes de vote : fond clair, texte en encre (pas parchemin) ---- */
+.vote-carte { color: var(--encre) !important; }
+.vote-carte .vote-nom, .vote-carte .vote-num { color: var(--encre) !important; }
+
 /* ---- Carte de nuit : textes prévus pour fond sombre, assombris pour le parchemin ---- */
 .card .pour { color: #6b5327 !important; }
 .card .qui { color: var(--encre) !important; }

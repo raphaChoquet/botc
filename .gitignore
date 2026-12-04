@@ -1,0 +1,28 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/coverage
+
+# Angular
+/.angular/cache
+
+# Dependencies
+/node_modules
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+/src/environments/*.local
+.env
+.env.*

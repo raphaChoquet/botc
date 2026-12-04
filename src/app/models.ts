@@ -39,7 +39,7 @@ export interface Game {
   name: string;
   createdAt: number;
   status: GameStatus;
-  setupStep: 1 | 2 | 3;
+  setupStep: 1 | 2 | 3 | 4;
   players: Player[];
   roleIds: string[];        // rôles sélectionnés (composition)
   bluffs: string[];         // 3 bluffs du Démon

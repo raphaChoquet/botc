@@ -24,7 +24,8 @@ import { COMPOSITION } from './models';
       <div class="steps">
         <div [class.actif]="g().setupStep === 1">1. Joueurs</div>
         <div [class.actif]="g().setupStep === 2">2. Rôles</div>
-        <div [class.actif]="g().setupStep === 3">3. Bluffs du Démon</div>
+        <div [class.actif]="g().setupStep === 3">3. Bluffs</div>
+        <div [class.actif]="g().setupStep === 4">4. Récap</div>
       </div>
 
       <!-- ÉTAPE 1 : joueurs -->
@@ -117,6 +118,47 @@ import { COMPOSITION } from './models';
         </div>
         <div class="nav">
           <button (click)="svc.setSetupStep(2)">← Rôles</button>
+          <button class="primary" [disabled]="g().bluffs.length !== 3" (click)="svc.setSetupStep(4)">
+            Étape suivante : récapitulatif →
+          </button>
+        </div>
+      </ng-container>
+
+      <!-- ÉTAPE 4 : récapitulatif -->
+      <ng-container *ngIf="g().setupStep === 4">
+        <div class="card">
+          <h2>📋 Récapitulatif — {{ g().name }}</h2>
+          <div class="comp">
+            <span>🧑‍🌾 {{ g().players.length }} joueurs</span>
+            <span>🧩 {{ comp()?.townsfolk }} Vill. / {{ comp()?.outsiders }} Ext.</span>
+            <span>😈 {{ comp()?.minions }} Serv. / 🩸 {{ comp()?.demon }} Démon</span>
+          </div>
+          <p class="meta" *ngIf="estSelectionne('drunk')">
+            🍺 Ivrogne en jeu : 1 Villageois supplémentaire sélectionné (le jeton apparent de l'Ivrogne).
+          </p>
+        </div>
+
+        <div class="card" *ngFor="let team of teams">
+          <h3>{{ team.label }} <span class="compte">{{ rolesSelectionnes(team.id).length }}</span></h3>
+          <div class="role recap" *ngFor="let r of rolesSelectionnes(team.id)">
+            <img [ngClass]="'role-icon ring-' + r.team" [src]="'icons/' + r.id + '.webp'" [alt]="r.name">
+            <div><strong>{{ r.name }}</strong>
+              <div class="ability">{{ r.ability }}</div>
+            </div>
+          </div>
+          <p class="meta" *ngIf="!rolesSelectionnes(team.id).length">Aucun rôle dans cette équipe.</p>
+        </div>
+
+        <div class="card">
+          <h3>🎭 Bluffs du Démon</h3>
+          <div class="bluffs">
+            <span class="bluff" *ngFor="let b of g().bluffs">{{ nomRole(b) }}</span>
+          </div>
+          <p class="meta">Ces 3 personnages ne sont pas en jeu : le Démon pourra se faire passer pour l'un d'eux.</p>
+        </div>
+
+        <div class="nav">
+          <button (click)="svc.setSetupStep(3)">← Bluffs</button>
           <button class="primary" (click)="terminerSetup()">Préparation terminée ✓</button>
         </div>
       </ng-container>
@@ -158,6 +200,7 @@ import { COMPOSITION } from './models';
     .role.sel { border-color: #b81f2e; background: #fff5f5; }
     .role.off { opacity: 0.35; cursor: not-allowed; }
     .role.petit .ability { font-size: 0.78rem; }
+    .role.recap { cursor: default; border-color: #d8c39a; }
     .ability { font-size: 0.82rem; color: #666; }
     .compte { font-size: 0.75rem; color: #999; font-weight: normal; }
     .check { color: #b81f2e; font-weight: bold; }
@@ -184,6 +227,7 @@ export class SetupComponent {
   rolesOf(team: string) { return TB_ROLES.filter(r => r.team === team); }
   bonsRoles() { return TB_ROLES.filter(r => r.team === 'townsfolk' || r.team === 'outsider'); }
   estSelectionne(id: string) { return this.g().roleIds.includes(id); }
+  rolesSelectionnes(team: string) { return TB_ROLES.filter(r => r.team === team && this.estSelectionne(r.id)); }
 
   nomRole(id: string): string { return ROLE_MAP[id]?.name ?? '?'; }
   estBluff(id: string) { return this.g().bluffs.includes(id); }

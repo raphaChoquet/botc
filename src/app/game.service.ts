@@ -109,7 +109,7 @@ export class GameService {
   backHome(): void { this.currentId.set(null); }
 
   // ---- Préparation ----
-  setSetupStep(step: 1 | 2 | 3): void {
+  setSetupStep(step: 1 | 2 | 3 | 4): void {
     const g = this.current(); if (!g) return;
     this.update(g.id, { setupStep: step });
   }

@@ -2,11 +2,11 @@
   "name": "Blood on the Clocktower — Trouble Brewing",
   "short_name": "BOTC",
   "description": "Aide de jeu Storyteller pour Blood on the Clocktower (Trouble Brewing) : parties sauvegardées, nuits pas-à-pas, minuteur de jour, votes.",
-  "start_url": "/",
+  "start_url": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f1ec",
-  "theme_color": "#b81f2e",
+  "background_color": "#e9d9b0",
+  "theme_color": "#1c120b",
   "lang": "fr",
   "icons": [
     {

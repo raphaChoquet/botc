@@ -11,7 +11,15 @@ import { COMPOSITION } from './models';
   template: `
     <div class="page">
       <button class="retour" (click)="svc.backHome()">← Accueil</button>
-      <h1>🎯 {{ g().name }}</h1>
+      <h1>
+        🎯 {{ g().name }}
+        <button class="edit-nom" (click)="editionNom = !editionNom" title="Renommer la partie">✏️</button>
+      </h1>
+      <div class="ajout" *ngIf="editionNom">
+        <input #nomPartie [value]="g().name" placeholder="Nom de la partie"
+               (keydown.enter)="svc.renommerPartie(nomPartie.value); editionNom = false" />
+        <button class="primary" (click)="svc.renommerPartie(nomPartie.value); editionNom = false">Enregistrer</button>
+      </div>
 
       <div class="steps">
         <div [class.actif]="g().setupStep === 1">1. Joueurs</div>
@@ -31,7 +39,9 @@ import { COMPOSITION } from './models';
 
           <div class="joueur" *ngFor="let p of joueurs()">
             <span class="num">{{ p.seat }}</span>
-            <span class="nom">{{ p.name }}</span>
+            <input class="nom" [value]="p.name" title="Modifier le nom"
+                   (input)="svc.renommerJoueur(p.id, $any($event.target).value)"
+                   (keydown.enter)="$any($event.target).blur()" />
             <span class="fleches">
               <button (click)="svc.movePlayer(p.id, -1)" title="Monter">▲</button>
               <button (click)="svc.movePlayer(p.id, 1)" title="Descendre">▼</button>
@@ -133,6 +143,9 @@ import { COMPOSITION } from './models';
     .joueur { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-bottom: 1px solid #f0f0f0; }
     .num { background: #b81f2e; color: #fff; width: 1.6rem; height: 1.6rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
     .nom { flex: 1; }
+    input.nom { flex: 1; padding: 0.3rem; font-size: 1rem; border: none !important; border-bottom: 1px dashed #b8a06a !important; background: transparent !important; }
+    input.nom:focus { outline: none; background: #fff !important; border-bottom: 1px solid #a8873f !important; }
+    .edit-nom { background: none; border: none; font-size: 1rem; cursor: pointer; padding: 0.2rem; vertical-align: middle; }
     .fleches button { padding: 0.2rem 0.5rem; margin-left: 0.2rem; }
     .comp { display: flex; gap: 1rem; flex-wrap: wrap; font-weight: bold; }
     .role { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.6rem; border: 2px solid #eee; border-radius: 8px; margin-bottom: 0.4rem; cursor: pointer; }
@@ -155,6 +168,7 @@ import { COMPOSITION } from './models';
   `]
 })
 export class SetupComponent {
+  editionNom = false;
   teams = [
     { id: 'townsfolk', label: '🧑‍🌾 Villageois' },
     { id: 'outsider', label: '🧩 Extérieurs' },

@@ -132,6 +132,22 @@ export class GameService {
     }));
   }
 
+  renommerJoueur(pid: string, name: string): void {
+    const g = this.current(); if (!g) return;
+    const n = name.trim();
+    if (!n) return; // pas de nom vide
+    this.update(g.id, gm => ({
+      players: gm.players.map(p => p.id === pid ? { ...p, name: n } : p)
+    }));
+  }
+
+  renommerPartie(name: string): void {
+    const g = this.current(); if (!g) return;
+    const n = name.trim();
+    if (!n) return;
+    this.update(g.id, { name: n });
+  }
+
   movePlayer(pid: string, dir: -1 | 1): void {
     const g = this.current(); if (!g) return;
     const players = [...g.players].sort((a, b) => a.seat - b.seat);

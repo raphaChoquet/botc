@@ -154,7 +154,6 @@ interface NightStep {
           <div class="vote-grille">
             <button class="vote-carte" *ngFor="let p of vivants()" (click)="executer(p)">
               <span class="vote-num">{{ p.seat }}</span>
-              <img *ngIf="p.roleId" [ngClass]="'vote-icon ring-' + ROLE_MAP[p.roleId!].team" [src]="'icons/' + p.roleId + '.webp'" [alt]="ROLE_MAP[p.roleId!].name">
               <span class="vote-nom">{{ p.name }}</span>
             </button>
           </div>
@@ -380,7 +379,7 @@ interface NightStep {
     .vote-carte { position: relative; display: flex; flex-direction: column; align-items: center; background: #f9fafb; color: #222; border: 2px solid #e5e7eb; border-radius: 12px; padding: 0.4rem 0.3rem 0.6rem; cursor: pointer; font-size: 0.85rem; }
     .vote-carte:hover { border-color: #b81f2e; background: #fef2f2; }
     .vote-num { position: absolute; top: 0.3rem; left: 0.4rem; font-size: 0.7rem; color: #9ca3af; }
-    .vote-nom { font-weight: bold; word-break: break-word; text-align: center; }
+    .vote-nom { font-weight: bold; font-size: 1rem; word-break: break-word; text-align: center; padding-top: 0.8rem; }
     .grimoire { margin: 1rem 0; }
     .grimoire summary { cursor: pointer; font-weight: bold; padding: 0.5rem; }
     .grimoire.pouvoirs { border: 1px solid #e3e3e3; border-radius: 12px; background: #fff; }
